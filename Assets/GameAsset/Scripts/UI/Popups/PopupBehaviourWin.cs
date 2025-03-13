@@ -23,11 +23,14 @@ public class PopupBehaviourWin : UIPopupBehaviour
         //
         if (_isWin)
         {
+            GM.Instance.MainHUD.AddCoins(5);
             GM.Instance.MainGame.startNextLevel();
         }
         else
         {
-            GM.Instance.MainGame.startNextLevel();
+            Popup.Hide();
+            GM.Instance.MainGame.GameState = GameState.PLAYING;
+            GM.Instance.MainGame.RequestEndGame(false);
         }
 
         Popup.Hide();
@@ -36,8 +39,11 @@ public class PopupBehaviourWin : UIPopupBehaviour
     public void OnReturnButton()
     {
         //
-        Popup.Hide();
-        GM.Instance.MainGame.GameState = GameState.PLAYING;
-        GM.Instance.MainGame.RequestEndGame(false);
+        AdsManager.Instance.ShowRewardedAd(() =>
+        {
+            GM.Instance.MainHUD.AddCoins(10);
+            GM.Instance.MainGame.startNextLevel();
+            Popup.Hide();
+        });
     }
 }

@@ -33,8 +33,11 @@ public class LoadingScreen : MonoBehaviour
         var rect = GetComponent<RectTransform>();
         rect.anchoredPosition = new Vector2(0f, 0f);
         UpdateProgressBar(out _);
+    }
 
-
+    private void Start()
+    {
+        AdsManager.Instance.ShowAd();
     }
 
     private void LateUpdate()

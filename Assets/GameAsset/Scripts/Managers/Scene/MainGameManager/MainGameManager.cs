@@ -74,9 +74,6 @@ public partial class MainGameManager
         currentLevelIndex++;
         currentLevel = nextLevel;
         nextLevel = levelInfo.GetLevel(currentLevelIndex);
-
-        GM.Instance.MainHUD.AddCoins(5);
-
         StartGame();
     }
 
@@ -185,7 +182,7 @@ public partial class MainGameManager
     private void OnEndGame(bool isWin)
     {
         GameState = GameState.COMPLETED;
-
+        AdsManager.Instance.ShowAd();
         if (isWin)
         {
             //GM.Instance.Player.SetLevelAsComplete("" + currentLevelIndex, (int) timer);

@@ -24,8 +24,8 @@ public partial class MainMenu
 
     public void OnCreditsButton()
     {
+        AdsManager.Instance.ShowAd();
         var popup = GM.Instance.Popups.GetPopup<UIPopupBehaviourCredits>(out var behaviour); ;
-
         popup.Show();
     }
 

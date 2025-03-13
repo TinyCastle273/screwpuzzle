@@ -12,7 +12,7 @@ public partial class MainGameHUD
     [Header("Buttons")]
     [SerializeField] private List<PowerUpButton> _powerUpButtons;
 
-    private int _coins;
+    [SerializeField]private int _coins;
 
     public TextMeshProUGUI LevelText => _levelText;
     public TextMeshProUGUI CoinsText => _coinsText;

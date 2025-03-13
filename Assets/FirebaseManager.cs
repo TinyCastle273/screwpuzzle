@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_ANDROID
 using Firebase.Extensions;
 
 public class FirebaseManager : MonoBehaviour
@@ -29,3 +30,4 @@ public class FirebaseManager : MonoBehaviour
         });
     }
 }
+#endif

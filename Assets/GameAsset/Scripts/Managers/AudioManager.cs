@@ -38,6 +38,13 @@ public partial class AudioManager
         sfxSource.mute = !sfxSource.mute;
     }
 
+    public void Silent(bool silent)
+    {
+        Log.Info("Request Silent");
+        bgmSource.mute = silent;
+        sfxSource.mute = silent;
+    }
+
     public void SetMusicVolume(float volume)
     {
         Log.Info("Request change volume BGM");

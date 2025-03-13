@@ -9,6 +9,7 @@
 
     public void OnHomeButton()
     {
+        AdsManager.Instance.ShowAd();
         GM.Instance.RequestGoToMenu();
 
         Popup.Hide();

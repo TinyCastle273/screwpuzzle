@@ -81,7 +81,7 @@ public partial class ScrewManager
                 inputHandle(hit);
             }
         }
-#elif UNITY_EDITOR
+#elif UNITY_EDITOR || UNITY_WEBGL
         if (Input.GetMouseButtonDown(0))
         {
             int layerMask = ~LayerMask.GetMask("Ignore Raycast");
