@@ -2,7 +2,7 @@
 {
     public void OnRetryButton()
     {
-        GM.Instance.MainGame.RestartGame();
+        GM.Instance.MainGame.RestartCurrentLevel();
 
         Popup.Hide();
     }
