@@ -12,7 +12,8 @@ public class UIPopupBehaviourPause : UIPopupBehaviour
 
     public void OnHomeButton()
     {
-        AdsManager.Instance.ShowAd();
+        var adRequest = new AdRequest(ADTYPE.INSTERSITIAL);
+        AdsManager.Instance.RequestAd(adRequest);
         GM.Instance.RequestGoToMenu();
         Popup.Hide();
     }

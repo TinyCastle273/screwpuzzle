@@ -38,12 +38,20 @@ public class PopupBehaviourWin : UIPopupBehaviour
 
     public void OnReturnButton()
     {
-        //
-        AdsManager.Instance.ShowRewardedAd(() =>
+        var adRequest = new AdRequest(ADTYPE.REWARDED, () =>
         {
             GM.Instance.MainHUD.AddCoins(10);
             GM.Instance.MainGame.startNextLevel();
             Popup.Hide();
-        });
+        },
+        () =>
+        {
+           GM.Instance.MainHUD.AddCoins(5);
+           GM.Instance.MainGame.startNextLevel();
+           Popup.Hide();
+        }
+        );
+
+        AdsManager.Instance.RequestAd(adRequest);
     }
 }

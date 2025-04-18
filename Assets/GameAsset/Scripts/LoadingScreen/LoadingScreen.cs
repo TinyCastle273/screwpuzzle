@@ -35,11 +35,6 @@ public class LoadingScreen : MonoBehaviour
         UpdateProgressBar(out _);
     }
 
-    private void Start()
-    {
-        AdsManager.Instance.ShowAd();
-    }
-
     private void LateUpdate()
     {
         if (!Active) return;

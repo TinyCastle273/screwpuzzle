@@ -47,13 +47,22 @@ public class UIPopupBehaviourPowerUp : UIPopupBehaviour
 
     public void OnClaimButton()
     {
-
-        AdsManager.Instance.ShowRewardedAd(() =>
+        var adRequest = new AdRequest(ADTYPE.REWARDED, () =>
         {
             _powerUpButton.PerformSuperPower();
             GM.Instance.MainGame.GameState = GameState.PLAYING;
             Popup.Hide();
-        });
+        },
+        () =>
+        {
+            Debug.LogError("Ads Failure");
+            GM.Instance.MainGame.GameState = GameState.PLAYING;
+            Popup.Hide();
+        }
+        );
+
+        AdsManager.Instance.RequestAd(adRequest);
+
     }
 
 }

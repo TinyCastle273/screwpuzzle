@@ -41,8 +41,8 @@ public partial class AudioManager
     public void Silent(bool silent)
     {
         Log.Info("Request Silent");
-        bgmSource.mute = silent;
-        sfxSource.mute = silent;
+        bgmSource.enabled = silent;
+        sfxSource.enabled = silent;
     }
 
     public void SetMusicVolume(float volume)

@@ -24,14 +24,25 @@ public partial class MainMenu
 
     public void OnCreditsButton()
     {
-        AdsManager.Instance.ShowAd();
-        var popup = GM.Instance.Popups.GetPopup<UIPopupBehaviourCredits>(out var behaviour); ;
-        popup.Show();
+        var adRequest = new AdRequest(ADTYPE.INSTERSITIAL, () =>
+        {
+            var popup = GM.Instance.Popups.GetPopup<UIPopupBehaviourCredits>(out var behaviour); ;
+            popup.Show();
+        }, () =>
+        {
+            var popup = GM.Instance.Popups.GetPopup<UIPopupBehaviourCredits>(out var behaviour); ;
+            popup.Show();
+        }
+        );
+        AdsManager.Instance.RequestAd(adRequest);
+        Debug.Log("Credit");
     }
 
     public void OnPlayButton()
     {
         Log.Info($"Start game");
+        var adRequest = new AdRequest(ADTYPE.INSTERSITIAL);
+        AdsManager.Instance.RequestAd(adRequest);
         GM.Instance.RequestGoTo(Screen.GAMEPLAY);
     }
 

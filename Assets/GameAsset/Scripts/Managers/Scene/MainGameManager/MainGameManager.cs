@@ -182,7 +182,8 @@ public partial class MainGameManager
     private void OnEndGame(bool isWin)
     {
         GameState = GameState.COMPLETED;
-        AdsManager.Instance.ShowAd();
+        var adRequest = new AdRequest(ADTYPE.INSTERSITIAL);
+        AdsManager.Instance.RequestAd(adRequest);
         if (isWin)
         {
             //GM.Instance.Player.SetLevelAsComplete("" + currentLevelIndex, (int) timer);

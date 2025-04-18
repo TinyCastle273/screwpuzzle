@@ -1,94 +1,106 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
+
+public enum ADTYPE
+{
+    None = 0,
+    REWARDED = 1,
+    INSTERSITIAL = 2,
+}
+
+public class  AdRequest
+{
+    
+    public readonly ADTYPE Adtype = ADTYPE.None;
+    public readonly Action Success;
+    public readonly Action Failure;
+
+    public AdRequest(ADTYPE adtype, Action success = null, Action failure = null)
+    {
+        Adtype = adtype;
+        Success = success;
+        Failure = failure;
+    }
+}
 
 public class AdsManager : Singleton<AdsManager>
 {
-    private Action _onRewardSuccess;
-    private Action _onRewardFailed;
+    private AdRequest _adRequest;
 
     private void Awake()
     {
-        GameDistribution.OnResumeGame += OnResumeGame;
-        GameDistribution.OnPauseGame += OnPauseGame;
-        GameDistribution.OnPreloadRewardedVideo += OnPreloadRewardedVideo;
-        GameDistribution.OnRewardedVideoSuccess += OnRewardedVideoSuccess;
-        GameDistribution.OnRewardedVideoFailure += OnRewardedVideoFailure;
-        GameDistribution.OnRewardGame += OnRewardGame;
+        GameMonetize.OnPauseGame += OnPauseGame;
+        GameMonetize.OnResumeGame += OnResumeGame;
     }
 
-    private void Start()
+    private void OnDestroy()
     {
-        AdsManager.Instance.PreloadRewardedAd();
+        GameMonetize.OnPauseGame -= OnPauseGame;
+        GameMonetize.OnResumeGame -= OnResumeGame;
     }
 
     public void OnResumeGame()
     {
         // RESUME MY GAME
-        AudioManager.Instance.Silent(false);
+        AudioManager.Instance.Silent(true);
         Time.timeScale = 1;
     }
 
     public void OnPauseGame()
     {
         // PAUSE MY GAME
-        AudioManager.Instance.Silent(true);
+        AudioManager.Instance.Silent(false);
         Time.timeScale = 0;
     }
 
-    public void OnRewardGame()
+    private void Update()
     {
-        // REWARD PLAYER HERE
-        AudioManager.Instance.Silent(false);
-        _onRewardSuccess?.Invoke();
-        _onRewardSuccess = null;
+        if(Input.GetKeyUp(KeyCode.Space))
+        {
+            AudioManager.Instance.Silent(true);
+        }
+        else if (Input.GetKeyUp(KeyCode.A))
+        {
+            AudioManager.Instance.Silent(false);
+
+        }
+
     }
 
-    public void OnRewardedVideoSuccess()
+    public void RequestAd([NotNull]AdRequest adRequest)
     {
-        // Rewarded video succeeded/completed.;
-        AudioManager.Instance.Silent(false);
+        if(adRequest.Adtype == ADTYPE.None)
+        {
+            Debug.LogError("request type invalid");
+            return;
+        }
 
+        this._adRequest = adRequest;
+        ShowAd();
     }
 
-    public void OnRewardedVideoFailure()
+    private void ShowAd()
     {
-        // Rewarded video failed.;
-        AudioManager.Instance.Silent(false);
-        _onRewardFailed?.Invoke();
-        _onRewardFailed = null;
+        switch (_adRequest.Adtype)
+        {
+            case ADTYPE.INSTERSITIAL:
+                GameMonetize.Instance.ShowAd();
+                _adRequest.Success?.Invoke();
+                Debug.Log("Show IS");
+                break;
+            case ADTYPE.REWARDED:
+                GameMonetize.Instance.ShowAd();
+                _adRequest.Success?.Invoke();
+                Debug.Log("Show REWARD");
+                break;
+            default:
+                _adRequest.Failure?.Invoke();
+                break;
+        }
+        _adRequest = null;
     }
 
-    public void OnPreloadRewardedVideo(int loaded)
-    {
-        // Feedback about preloading ad after called GameDistribution.Instance.PreloadRewardedAd
-        // 0: SDK couldn't preload ad
-        // 1: SDK preloaded ad
-    }
-
-    public void ShowAd()
-    {
-        GameDistribution.Instance.ShowAd();
-#if UNITY_WEBGL
-        Debug.Log("Show Ad");
-#endif
-    }
-
-    public void ShowRewardedAd(Action onRewardSuccess, Action onRewardFailure = null)
-    {
-        AudioManager.Instance.Silent(true);
-        _onRewardSuccess = onRewardSuccess;
-        _onRewardFailed = onRewardFailure;
-        PreloadRewardedAd();
-        GameDistribution.Instance.ShowRewardedAd();
-#if UNITY_WEBGL
-        Debug.Log("Show Reward Ad");
-#endif
-    }
-
-    public void PreloadRewardedAd()
-    {
-        GameDistribution.Instance.PreloadRewardedAd();
-    }
 }
