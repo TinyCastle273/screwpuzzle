@@ -154,6 +154,7 @@ public partial class MainGameManager
     public void OnPauseButton()
     {
         if (GameState >= GameState.PAUSED) return;
+        AdsManager.Instance.AdEvents(AdType.GAME_PAUSE);
 
         GameState = GameState.PAUSED;
 
@@ -182,9 +183,10 @@ public partial class MainGameManager
     private void OnEndGame(bool isWin)
     {
         GameState = GameState.COMPLETED;
-        AdsManager.Instance.ShowAd();
         if (isWin)
         {
+            AdsManager.Instance.AdEvents(AdType.GAME_LEVEL_FINISHED);
+
             //GM.Instance.Player.SetLevelAsComplete("" + currentLevelIndex, (int) timer);
 
             var popup = GM.Instance.Popups.GetPopup<PopupBehaviourWin>(out var behaviour);
@@ -195,6 +197,8 @@ public partial class MainGameManager
         }
         else
         {
+            AdsManager.Instance.AdEvents(AdType.GAME_LEVEL_FAILED);
+
             var popup = GM.Instance.Popups.GetPopup<PopupBehaviourLose>(out var behaviour);
 
             popup.Show();

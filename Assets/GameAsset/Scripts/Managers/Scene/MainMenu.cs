@@ -32,6 +32,7 @@ public partial class MainMenu
     public void OnPlayButton()
     {
         Log.Info($"Start game");
+        AdsManager.Instance.AdEvents(AdType.GAME_START);
         GM.Instance.RequestGoTo(Screen.GAMEPLAY);
     }
 
